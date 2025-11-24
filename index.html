@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movatch - Stream & Download Movies</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/login.css">
+    <link rel="stylesheet" href="src/styles/dashboard.css">
+    <link rel="stylesheet" href="src/styles/movie-detail.css">
+    <link rel="stylesheet" href="src/styles/modals.css">
+    <link rel="stylesheet" href="src/styles/video-effects.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Signup Page -->
+    <div id="signupPage" class="page" style="display: none;">
+        <div class="video-background">
+            <video autoplay muted loop>
+                <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0fd273d2c6d9a064f3ae35579b2bbdf&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="video-overlay"></div>
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-film"></i> Movatch</h1>
+                <p>Create your account to start watching</p>
+            </div>
+            
+            <div class="login-form">
+                <h2>Sign Up</h2>
+                <form id="signupForm">
+                    <div class="input-group">
+                        <input type="text" id="signupName" placeholder="Full Name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="signupEmail" placeholder="Email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="signupPassword" placeholder="Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <button type="submit" class="login-btn">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    <p class="signup-note">Join Movatch today and start watching</p>
+                    <button class="login-redirect-btn" onclick="goToLogin()">
+                        <i class="fas fa-sign-in-alt"></i> Already have an account? Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="video-background">
+            <video autoplay muted loop>
+                <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0fd273d2c6d9a064f3ae35579b2bbdf&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="video-overlay"></div>
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-film"></i> Movatch</h1>
+                <p>Stream & Download Your Favorite Movies</p>
+            </div>
+            
+            <div class="login-form">
+                <h2>Sign In</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+                <div class="auth-footer">
+                    <p class="login-note">Welcome back to Movatch</p>
+                    <button class="signup-redirect-btn" onclick="goToSignup()">
+                        <i class="fas fa-user-plus"></i> Create New Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="dashboard-video-bg">
+            <video autoplay muted loop>
+                <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4ff2b87d38afc35f1a9e7c02d&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="dashboard-overlay"></div>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2><i class="fas fa-film"></i> Movatch</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" onclick="goToHomepage()">Home</a>
+                <a href="#" class="nav-link" onclick="showAllMovies()">Movies</a>
+                <a href="#" class="nav-link">TV Shows</a>
+                <a href="#" class="nav-link" onclick="showFavorites()">My List</a>
+            </div>
+            <div class="nav-user">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-bell"></i>
+                <div class="profile-dropdown">
+                    <div class="user-avatar" onclick="toggleProfile()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-menu" id="profileMenu">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h4 id="profileName">User Name</h4>
+                                <p id="profileEmail">user@email.com</p>
+                            </div>
+                        </div>
+                        <div class="profile-options">
+                            <div class="profile-option" onclick="showProfile()">
+                                <i class="fas fa-user-edit"></i>
+                                <span>Edit Profile</span>
+                            </div>
+                            <div class="profile-option" onclick="showSettings()">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </div>
+                            <div class="profile-option logout-option" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="welcome-section">
+            <h2>Welcome to Movatch</h2>
+            <p>Choose from thousands of movies and TV shows</p>
+        </div>
+
+        <div class="featured-section">
+            <h3>Featured Movies</h3>
+            <div class="featured-movies" id="featured-movies"></div>
+        </div>
+
+        <div class="categories-section">
+            <div class="category">
+                <h3>Horror Movies</h3>
+                <div class="movie-row" id="horror-movies"></div>
+            </div>
+            
+            <div class="category">
+                <h3>Anime</h3>
+                <div class="movie-row" id="anime-movies"></div>
+            </div>
+            
+            <div class="category">
+                <h3>Adventure</h3>
+                <div class="movie-row" id="adventure-movies"></div>
+            </div>
+            
+            <div class="category">
+                <h3>Thriller</h3>
+                <div class="movie-row" id="thriller-movies"></div>
+            </div>
+            
+            <div class="category">
+                <h3>Scientific</h3>
+                <div class="movie-row" id="scientific-movies"></div>
+            </div>
+            
+            <div class="category">
+                <h3>Real Story</h3>
+                <div class="movie-row" id="real-story-movies"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie Detail Page -->
+    <div id="movieDetailPage" class="page">
+        <div class="dashboard-video-bg">
+            <video autoplay muted loop>
+                <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4ff2b87d38afc35f1a9e7c02d&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="dashboard-overlay"></div>
+        <div class="movie-detail-container">
+            <div class="navigation-buttons">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="home-btn" onclick="goToHomepage()">
+                    <i class="fas fa-home"></i> Home
+                </button>
+            </div>
+            
+            <div class="movie-detail-content">
+                <div class="movie-poster">
+                    <img id="detailPoster" src="" alt="Movie Poster">
+                </div>
+                
+                <div class="movie-info">
+                    <h1 id="detailTitle"></h1>
+                    <div class="movie-meta">
+                        <span id="detailYear"></span>
+                        <span id="detailDuration"></span>
+                        <span id="detailGenre"></span>
+                    </div>
+                    
+                    <div class="rating">
+                        <div class="stars" id="detailStars"></div>
+                        <span id="detailRating"></span>
+                    </div>
+                    
+                    <p id="detailDescription"></p>
+                    
+                    <div class="movie-actions">
+                        <button class="btn-play" onclick="playMovie()">
+                            <i class="fas fa-play"></i> Watch Now
+                        </button>
+                        <button class="btn-trailer" onclick="watchTrailer()">
+                            <i class="fas fa-video"></i> Trailer
+                        </button>
+                        <button class="btn-info" onclick="showMovieInfo()">
+                            <i class="fas fa-info-circle"></i> More Info
+                        </button>
+                        <button class="btn-download" onclick="downloadMovie()">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite()">
+                            <i class="fas fa-heart"></i> Add to List
+                        </button>
+                    </div>
+                    
+                    <div class="cast-section">
+                        <h3>Cast</h3>
+                        <div class="cast-list" id="detailCast"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/js/database.js"></script>
+    <script src="src/js/data.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+</html>

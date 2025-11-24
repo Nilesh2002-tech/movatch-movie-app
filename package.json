@@ -1,0 +1,12 @@
+{
+  "name": "movatch-app",
+  "version": "1.0.0",
+  "description": "Movatch - Movie streaming and download application",
+  "main": "index.js",
+  "scripts": {
+    "start": "live-server --port=8080 --open=/index.html"
+  },
+  "dependencies": {
+    "live-server": "^1.2.2"
+  }
+}
